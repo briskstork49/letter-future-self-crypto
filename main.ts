@@ -7,6 +7,10 @@ Remember the napkin. You wrote your seed phrase on it at 2 a.m., stuffed it in y
 Love,
 Past You`;
 
+if (LETTER.length < 1 || LETTER.length > 500) {
+  throw new Error(`Letter must be 1-500 characters, got ${LETTER.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LETTER, "utf8");
 console.log(`Wrote ${LETTER.length} characters to /output/entry.txt`);
